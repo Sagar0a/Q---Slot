@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>The Lost Sheep</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game-container">
+    <h1>The Lost Sheep</h1>
+    <p id="story-text">
+      You are a small sheep. One day, you wandered away from your flock and now find yourself alone in a dark cave. What will you do?
+    </p>
+    <div id="choices">
+      <button onclick="choose('explore')">Explore the cave</button>
+      <button onclick="choose('wait')">Stay and wait</button>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
+ 
+
+
+  
+
+body {
+  font-family: 'Georgia', serif;
+  margin: 0;
+  padding: 0;
+  background: url('cave.jpeg') no-repeat center center fixed;
+  background-size: cover;
+  color: #eddada;
+}
+
+#game-container {
+  background-color: rgba(0, 0, 0, 0.537);
+  max-width: 600px;
+  margin: 100px auto;
+  padding: 30px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 0 20px #202020c9;
+}
+
+button {
+  background-color: #570c2f;
+  border: none;
+  padding: 12px 20px;
+  font-size: 16px;
+  margin: 10px;
+  border-radius: 5px;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #31422c;
+}
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+function choose(option) {
+  const text = document.getElementById("story-text");
+  const choices = document.getElementById("choices");
+
+  if (option === 'explore') {
+    // Change background image
+    document.body.style.backgroundImage = "url('candle2.jpeg')";
+
+    // Update story and choices
+    text.textContent = "You move deeper into the cave. It's darker now, but you feel something... warmth, like you're not alone. A light glimmers ahead. What will you do?";
+    choices.innerHTML = `
+      <button onclick="choose('followLight')">Follow the light</button>
+      <button onclick="choose('turnBack')">Turn back</button>
+    `;
+  } else if (option === 'wait') {
+      document.body.style.backgroundImage = "url('dark.jpeg')";
+
+    text.textContent = "You wait in the darkness, scared and alone. Time passes slowly. Then, faint footsteps echo... it's the Shepherd! Do you run to Him or stay frozen?";
+    choices.innerHTML = `
+      <button onclick="choose('run')">Run to the Shepherd</button>
+      <button onclick="choose('frozen')">Stay Frozen</button>
+    `;
+
+
+  } else if (option === 'followLight') {
+    text.textContent = "You follow the light — it's the Shepherd holding a lantern! 'There you are!' he says joyfully. He carries you out of the darkness. (Luke 15:6)";
+    choices.innerHTML = "";
+
+
+  } else if (option === 'turnBack') {
+    text.textContent = "You try to turn back, but you're even more lost now. Fear grows... until suddenly, you hear the Shepherd's voice. He never stopped searching.";
+    choices.innerHTML = "";
+
+
+  } else if (option === 'run') { 
+
+    text.textContent = "You leap into His arms with joy. He smiles and holds you tight. 'You were lost, but now you're found.' (Luke 15:32)";
+    choices.innerHTML = "";
+
+    
+  } else if (option === 'frozen') {
+    text.textContent = "You remain frozen in fear. The Shepherd pauses, then whispers, 'I won’t stop until I find you.' His love never gives up.";
+    choices.innerHTML = "";
+  }
+}
+
+
